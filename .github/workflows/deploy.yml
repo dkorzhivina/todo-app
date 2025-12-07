@@ -1,0 +1,24 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout репозитория
+        uses: actions/checkout@v4
+
+      - name: Логин в Docker Hub
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ dashakorzhevina }}" --password-stdin
+
+      - name: Сборка Docker-образа
+        run: docker build -t ${{ dashakorzhevina }}/todo-app:latest .
+
+      - name: Публикация Docker-образа
+        run: docker push ${{ dashakorzhevina }}/todo-app:latest
